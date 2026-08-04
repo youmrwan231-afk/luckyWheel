@@ -1,162 +1,178 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>عجلة الحظ - اربح الآن!</title>
-  <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      text-align: center;
-      background: #f7f9fb;
-      direction: rtl;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عجلة الحظ</title>
 
-    h1 {
-      margin-top: 25px;
-      color: #2c3e50;
-      font-size: 24px;
-      padding: 0 10px;
-    }
+<style>
+body{
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:#f7f9fb;
+    margin:0;
+}
 
-    #wheelContainer {
-      position: relative;
-      margin: 30px auto;
-      width: 90vw;
-      max-width: 380px;
-      height: 90vw;
-      max-height: 380px;
-    }
+h1{
+    margin-top:20px;
+}
 
-    #wheel {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 6px solid #3498db;
-      box-shadow: 0 0 10px rgba(0,0,0,0.15);
-      transition: transform 5s ease-out;
-    }
+#wheelContainer{
+    position:relative;
+    width:380px;
+    height:380px;
+    margin:30px auto;
+}
 
-    #pointer {
-      width: 0;
-      height: 0;
-      border-left: 20px solid transparent;
-      border-right: 20px solid transparent;
-      border-bottom: 30px solid #e74c3c;
-      position: absolute;
-      top: -25px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
+#wheel{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    border:6px solid #3498db;
+    transition:transform 5s ease-out;
+}
 
-    #spinBtn {
-      margin-top: 20px;
-      padding: 15px 40px;
-      font-size: 20px;
-      background-color: #27ae60;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+#pointer{
+    position:absolute;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-bottom:30px solid red;
+}
 
-    #spinBtn:hover {
-      background-color: #219150;
-    }
+button{
+    padding:15px 35px;
+    font-size:20px;
+    cursor:pointer;
+}
 
-    #result {
-      margin-top: 25px;
-      font-size: 22px;
-      font-weight: bold;
-      color: #2980b9;
-      min-height: 30px;
-    }
-  </style>
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+
 </head>
 <body>
 
-  <h1>🎉 لف عجلة الحظ واربح جائزتك!</h1>
+<h1>🎉 لف عجلة الحظ</h1>
 
-  <div id="wheelContainer">
-    <div id="pointer"></div>
-    <canvas id="wheel" width="380" height="380"></canvas>
-  </div>
+<div id="wheelContainer">
+<div id="pointer"></div>
+<canvas id="wheel" width="380" height="380"></canvas>
+</div>
 
-  <button id="spinBtn">اضغط للّف 🔄</button>
-  <div id="result"></div>
+<button id="spinBtn">لف العجلة 🔄</button>
 
-  <audio id="spinSound">
-    <source src="https://cdn.pixabay.com/download/audio/2023/01/03/audio_8e604dcab5.mp3?filename=spin-wheel-113441.mp3" type="audio/mp3">
-  </audio>
+<div id="result"></div>
 
-  <script>
-    const canvas = document.getElementById("wheel");
-    const ctx = canvas.getContext("2d");
-    const spinBtn = document.getElementById("spinBtn");
-    const resultTxt = document.getElementById("result");
-    const spinSound = document.getElementById("spinSound");
+<audio id="spinSound">
+<source src="https://cdn.pixabay.com/download/audio/2023/01/03/audio_8e604dcab5.mp3?filename=spin-wheel-113441.mp3" type="audio/mp3">
+</audio>
 
-    const prizes = [
-      "750 دينار",
-      "قسيمة واو ستور",
-      "iPhone 13",
-      "فليكسي 200 دج"
-    ];
+<script>
 
-    const redirectURL = "https://leads.leadseagle.shop/?utm_medium=b07ff7bbfccc5547ca5668311abf4e368be0a058&utm_campaign=target_DZ_7f9393
-";
+const canvas=document.getElementById("wheel");
+const ctx=canvas.getContext("2d");
+const spinBtn=document.getElementById("spinBtn");
+const result=document.getElementById("result");
+const spinSound=document.getElementById("spinSound");
 
-    const colors = ["#74b9ff", "#ffeaa7", "#81ecec", "#fab1a0"];
-    const arc = 2 * Math.PI / prizes.length;
+const prizes=[
+"750 دينار",
+"قسيمة واو ستور",
+"iPhone 13",
+"فليكسي 200 دج"
+];
 
-    function drawWheel() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < prizes.length; i++) {
-        const start = i * arc;
-        const end = start + arc;
+const colors=[
+"#74b9ff",
+"#ffeaa7",
+"#81ecec",
+"#fab1a0"
+];
 
-        ctx.beginPath();
-        ctx.fillStyle = colors[i];
-        ctx.moveTo(190, 190);
-        ctx.arc(190, 190, 190, start, end);
-        ctx.fill();
+// ضع الرابط هنا إذا أردت التحويل بعد الفوز
+const redirectURL="https://leads.leadseagle.shop/?utm_medium=b07ff7bbfccc5547ca5668311abf4e368be0a058&utm_campaign=target_DZ_7f9393";
 
-        ctx.save();
-        ctx.translate(190, 190);
-        ctx.rotate(start + arc / 2);
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#2c3e50";
-        ctx.font = "bold 20px Cairo";
-        ctx.fillText(prizes[i], 110, 10);
-        ctx.restore();
-      }
-    }
+const arc=2*Math.PI/prizes.length;
+let currentRotation=0;
 
-    drawWheel();
+function drawWheel(){
 
-    spinBtn.addEventListener("click", () => {
-      spinBtn.disabled = true;
-      resultTxt.textContent = "⏳ جاري تدوير العجلة...";
-      spinSound.currentTime = 0;
-      spinSound.play();
+ctx.clearRect(0,0,380,380);
 
-      const randomSpin = Math.floor(Math.random() * prizes.length);
-      const spins = 5;
-      const degreesPerSegment = 360 / prizes.length;
-      const finalAngle = (spins * 360) + (randomSpin * degreesPerSegment) + (degreesPerSegment / 2);
+for(let i=0;i<prizes.length;i++){
 
-      canvas.style.transition = "transform 5s ease-out";
-      canvas.style.transform = `rotate(${finalAngle}deg)`;
+const start=i*arc;
+const end=start+arc;
 
-      setTimeout(() => {
-        resultTxt.textContent = `🎁 ${prizes[randomSpin]}!`;
-        setTimeout(() => window.location.href = redirectURL, 2500);
-      }, 5200);
-    });
-  </script>
+ctx.beginPath();
+ctx.moveTo(190,190);
+ctx.arc(190,190,190,start,end);
+ctx.fillStyle=colors[i];
+ctx.fill();
+
+ctx.save();
+
+ctx.translate(190,190);
+ctx.rotate(start+arc/2);
+
+ctx.fillStyle="#000";
+ctx.font="bold 18px Arial";
+ctx.textAlign="center";
+
+ctx.fillText(prizes[i],120,10);
+
+ctx.restore();
+
+}
+
+}
+
+drawWheel();
+
+spinBtn.onclick=function(){
+
+spinBtn.disabled=true;
+
+result.innerHTML="⏳ جاري تدوير العجلة...";
+
+spinSound.currentTime=0;
+spinSound.play();
+
+const winner=Math.floor(Math.random()*prizes.length);
+
+const angle=360/prizes.length;
+
+const rotation=360*5+(winner*angle)+(angle/2);
+
+currentRotation+=rotation;
+
+canvas.style.transform=`rotate(${currentRotation}deg)`;
+
+setTimeout(()=>{
+
+result.innerHTML="🎁 مبروك! ربحت: <br><br><b>"+prizes[winner]+"</b>";
+
+spinBtn.disabled=false;
+
+if(redirectURL!=""){
+setTimeout(()=>{
+window.location.href=redirectURL;
+},2500);
+}
+
+},5000);
+
+}
+
+</script>
 
 </body>
 </html>
-
