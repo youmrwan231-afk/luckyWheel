@@ -1,178 +1,1180 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عجلة الحظ</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body{
-    font-family:Arial,sans-serif;
-    text-align:center;
-    background:#f7f9fb;
-    margin:0;
+  <title>فرص عمل بالبريد الجزائري 🇩🇿 | سجل الآن</title>
+
+  <meta name="description"
+        content="اكتشف فرص العمل المعلنة في الجزائر وتعرّف على خطوات التقديم.">
+
+  <style>
+    :root {
+      --green: #006b3f;
+      --green-dark: #004d2d;
+      --green-light: #eaf7f0;
+      --gold: #f5c542;
+      --dark: #111827;
+      --gray: #667085;
+      --light: #f7f9f8;
+      --white: #fff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header {
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1050px;
+      margin: auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      color: var(--green);
+      font-size: 17px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--green-light);
+      font-size: 20px;
+    }
+
+    .header-btn {
+      text-decoration: none;
+      background: var(--green);
+      color: white;
+      padding: 9px 17px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(245,197,66,.14), transparent 28%),
+        radial-gradient(circle at 90% 80%, rgba(255,255,255,.08), transparent 30%),
+        linear-gradient(135deg, #003d24, #006b3f 60%, #00804c);
+      color: white;
+    }
+
+    .hero-inner {
+      max-width: 1050px;
+      margin: auto;
+      padding: 62px 20px 75px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50px;
+      padding: 7px 14px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow span {
+      color: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 strong {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      font-size: 18px;
+      color: rgba(255,255,255,.88);
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .main-btn {
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #18220d;
+      padding: 15px 25px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(0,0,0,.16);
+      transition: .2s ease;
+    }
+
+    .main-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .secondary-btn {
+      text-decoration: none;
+      color: white;
+      border: 1px solid rgba(255,255,255,.3);
+      padding: 14px 23px;
+      border-radius: 12px;
+      font-weight: 800;
+    }
+
+    /* Hero card */
+.hero-card {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 28px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.15);
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+
+    .algeria {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: white;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    .hero-card-top strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    .hero-card-top small {
+      color: rgba(255,255,255,.7);
+    }
+
+    .salary-box {
+      background: white;
+      color: var(--dark);
+      border-radius: 18px;
+      padding: 21px;
+      margin-bottom: 13px;
+    }
+
+    .salary-box small {
+      color: var(--gray);
+    }
+
+    .salary {
+      font-size: 31px;
+      font-weight: 950;
+      color: var(--green);
+      line-height: 1.25;
+    }
+
+    .opportunities {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 3px 3px;
+    }
+
+    .opportunities strong {
+      font-size: 25px;
+      color: var(--gold);
+    }
+
+    .opportunities span {
+      color: rgba(255,255,255,.75);
+      font-size: 13px;
+    }
+
+    /* =========================
+       TRUST / NOTICE
+    ========================= */
+
+    .notice {
+      max-width: 1050px;
+      margin: -25px auto 0;
+      position: relative;
+      z-index: 5;
+      padding: 0 20px;
+    }
+
+    .notice-box {
+      background: white;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 35px rgba(16,24,40,.08);
+      border-radius: 17px;
+      padding: 17px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+      color: #667085;
+    }
+
+    .notice-icon {
+      font-size: 19px;
+    }
+
+    /* =========================
+       GENERAL
+    ========================= */
+
+    .section {
+      max-width: 1050px;
+      margin: auto;
+      padding: 75px 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 38px;
+    }
+
+    .section-heading .tag {
+      color: var(--green);
+      font-weight: 900;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .section-heading h2 {
+      font-size: 32px;
+      line-height: 1.25;
+      margin-bottom: 9px;
+    }
+
+    .section-heading p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    /* =========================
+       JOBS
+    ========================= */
+
+    .jobs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .job {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 24px;
+      transition: .2s ease;
+    }
+
+    .job:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(16,24,40,.08);
+      border-color: #cce6d8;
+    }
+
+    .job-icon {
+      width: 49px;
+      height: 49px;
+      border-radius: 14px;
+      background: var(--green-light);
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
+
+    .job h3 {
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .job p {
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    /* =========================
+       STATS
+    ========================= */
+
+    .stats-wrap {
+      background: var(--green);
+    }
+
+    .stats {
+      max-width: 1050px;
+      margin: auto;
+      padding: 38px 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .stat {
+      padding: 10px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 35px;
+      line-height: 1.15;
+    }
+
+    .stat span {
+      font-size: 13px;
+      color: rgba(255,255,255,.8);
+    }
+/* =========================
+       STEPS
+    ========================= */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 22px;
+      position: relative;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: white;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .step h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .step p {
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    /* =========================
+       CTA
+    ========================= */
+
+    .final-cta {
+      max-width: 1050px;
+      margin: 10px auto 80px;
+      padding: 0 20px;
+    }
+
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #003d24, #007746);
+      color: white;
+      border-radius: 25px;
+      padding: 48px 35px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: 31px;
+      line-height: 1.3;
+      margin-bottom: 9px;
+    }
+
+    .cta-box p {
+      color: rgba(255,255,255,.8);
+      margin-bottom: 23px;
+      font-size: 14px;
+    }
+
+    /* =========================
+       FAQ
+    ========================= */
+
+    .faq {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    details {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 17px;
+      font-weight: 800;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      float: left;
+      font-size: 22px;
+      color: var(--green);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      padding: 0 17px 17px;
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      background: #101815;
+      color: rgba(255,255,255,.55);
+      text-align: center;
+      padding: 30px 20px 95px;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+/* =========================
+   FLOATING REGISTER BUTTON
+========================= */
+
+.floating-register {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 9999;
+  animation: floatingButton 2s ease-in-out infinite;
 }
 
-h1{
-    margin-top:20px;
+.floating-register a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  background: linear-gradient(135deg, #006b3f, #008f54);
+  color: #fff;
+  text-decoration: none;
+
+  padding: 14px 22px;
+  border-radius: 50px;
+
+  font-size: 17px;
+  font-weight: 900;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,.25);
+  border: 3px solid #fff;
 }
 
-#wheelContainer{
-    position:relative;
-    width:380px;
-    height:380px;
-    margin:30px auto;
-}
+@keyframes floatingButton {
+  0%, 100% {
+    transform: translateY(0);
+  }
 
-#wheel{
-    width:100%;
-    height:100%;
-    border-radius:50%;
-    border:6px solid #3498db;
-    transition:transform 5s ease-out;
+  50% {
+    transform: translateY(-6px);
+  }
 }
+    /* =========================
+       MOBILE
+    ========================= */
 
-#pointer{
-    position:absolute;
-    top:-20px;
-    left:50%;
-    transform:translateX(-50%);
-    width:0;
-    height:0;
-    border-left:20px solid transparent;
-    border-right:20px solid transparent;
-    border-bottom:30px solid red;
+    @media(max-width: 800px) {
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 45px 18px 60px;
+        gap: 30px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+
+      .hero-card {
+        padding: 21px;
+      }
+
+      .jobs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 520px) {
+
+      .header-inner {
+        padding: 11px 14px;
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+      }
+
+      .header-btn {
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+
+      .hero-inner {
+        padding-top: 37px;
+      }
+
+      .hero h1 {
+        font-size: 37px;
+        letter-spacing: -1px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .hero-buttons {
+        display: block;
+      }
+
+      .main-btn,
+      .secondary-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .secondary-btn {
+        display: block;
+        margin-top: 10px;
+      }
+
+      .notice {
+        padding: 0 12px;
+      }
+
+      .notice-box {
+        font-size: 11px;
+        padding: 13px;
+      }
+
+      .section {
+        padding: 58px 14px;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .jobs {
+        gap: 10px;
+      }
+.job {
+        padding: 17px 13px;
+      }
+
+      .job h3 {
+        font-size: 15px;
+      }
+
+      .job p {
+        font-size: 11px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 28px 15px;
+      }
+
+      .stat strong {
+        font-size: 29px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        padding: 38px 20px;
+        border-radius: 20px;
+      }
+
+      .cta-box h2 {
+        font-size: 26px;
+      }
+
+      .final-cta {
+        padding: 0 14px;
+        margin-bottom: 45px;
+      }
+
+@media(max-width: 520px) {
+
+  /* أكواد الموبايل الموجودة عندك */
+
+  .floating-register {
+    right: 14px;
+    left: 14px;
+    bottom: 15px;
+  }
+
+  .floating-register a {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+  }
+
 }
-
-button{
-    padding:15px 35px;
-    font-size:20px;
-    cursor:pointer;
-}
-
-#result{
-    margin-top:20px;
-    font-size:22px;
-    font-weight:bold;
-}
-</style>
-
+      footer {
+        padding-bottom: 85px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<h1>🎉 لف عجلة الحظ</h1>
-
-<div id="wheelContainer">
-<div id="pointer"></div>
-<canvas id="wheel" width="380" height="380"></canvas>
-</div>
-
-<button id="spinBtn">لف العجلة 🔄</button>
-
-<div id="result"></div>
-
-<audio id="spinSound">
-<source src="https://cdn.pixabay.com/download/audio/2023/01/03/audio_8e604dcab5.mp3?filename=spin-wheel-113441.mp3" type="audio/mp3">
-</audio>
+<!-- =========================================
+========================================= -->
 
 <script>
-
-const canvas=document.getElementById("wheel");
-const ctx=canvas.getContext("2d");
-const spinBtn=document.getElementById("spinBtn");
-const result=document.getElementById("result");
-const spinSound=document.getElementById("spinSound");
-
-const prizes=[
-"750 دينار",
-"قسيمة واو ستور",
-"iPhone 13",
-"فليكسي 200 دج"
-];
-
-const colors=[
-"#74b9ff",
-"#ffeaa7",
-"#81ecec",
-"#fab1a0"
-];
-
-// ضع الرابط هنا إذا أردت التحويل بعد الفوز
-const redirectURL="https://leads.leadseagle.shop/?utm_medium=b07ff7bbfccc5547ca5668311abf4e368be0a058&utm_campaign=target_DZ_7f9393";
-
-const arc=2*Math.PI/prizes.length;
-let currentRotation=0;
-
-function drawWheel(){
-
-ctx.clearRect(0,0,380,380);
-
-for(let i=0;i<prizes.length;i++){
-
-const start=i*arc;
-const end=start+arc;
-
-ctx.beginPath();
-ctx.moveTo(190,190);
-ctx.arc(190,190,190,start,end);
-ctx.fillStyle=colors[i];
-ctx.fill();
-
-ctx.save();
-
-ctx.translate(190,190);
-ctx.rotate(start+arc/2);
-
-ctx.fillStyle="#000";
-ctx.font="bold 18px Arial";
-ctx.textAlign="center";
-
-ctx.fillText(prizes[i],120,10);
-
-ctx.restore();
-
-}
-
-}
-
-drawWheel();
-
-spinBtn.onclick=function(){
-
-spinBtn.disabled=true;
-
-result.innerHTML="⏳ جاري تدوير العجلة...";
-
-spinSound.currentTime=0;
-spinSound.play();
-
-const winner=Math.floor(Math.random()*prizes.length);
-
-const angle=360/prizes.length;
-
-const rotation=360*5+(winner*angle)+(angle/2);
-
-currentRotation+=rotation;
-
-canvas.style.transform=`rotate(${currentRotation}deg)`;
-
-setTimeout(()=>{
-
-result.innerHTML="🎁 مبروك! ربحت: <br><br><b>"+prizes[winner]+"</b>";
-
-spinBtn.disabled=false;
-
-if(redirectURL!=""){
-setTimeout(()=>{
-window.location.href=redirectURL;
-},2500);
-}
-
-},5000);
-
-}
-
+  const REGISTER_LINK = "https://leads.leadseagle.shop/?utm_medium=b07ff7bbfccc5547ca5668311abf4e368be0a058&utm_campaign=target_DZ_7f9393";
 </script>
 
-</body>
-</html>
+
+<!-- HEADER -->
+
+<header class="header">
+  <div class="header-inner">
+
+    <div class="brand">
+      <div class="brand-icon">🇩🇿</div>
+      فرص عمل الجزائر
+    </div>
+
+    <a href="https://leads.leadseagle.shop/?utm_medium=b07ff7bbfccc5547ca5668311abf4e368be0a058&utm_campaign=target_DZ_7f9393"
+       class="header-btn"
+       target="_blank"
+       rel="noopener noreferrer">
+      سجل الآن
+    </a>
+
+  </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-inner">
+
+    <div>
+
+      <div class="eyebrow">
+        <span>●</span>
+        فرص عمل معلنة في الجزائر
+      </div>
+
+      <h1>
+        راتب يصل إلى
+        <strong>500,000 دج</strong>
+      </h1>
+
+      <p class="hero-description">
+        فرص عمل متنوعة للعمال والفنيين والموظفين والسائقين
+        والمهنيين وعمال النظافة. إذا كنت تبحث عن فرصة مناسبة،
+        اطلع على تفاصيل التقديم وابدأ خطوات التسجيل.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="https://leads.leadseagle.shop/?utm_medium=b07ff7bbfccc5547ca5668311abf4e368be0a058&utm_campaign=target_DZ_7f9393"
+           class="main-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          سجل الآن
+          <span>←</span>
+        </a>
+
+        <a href="#jobs" class="secondary-btn">
+          استعرض الوظائف
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="hero-card">
+
+      <div class="hero-card-top">
+
+        <div class="algeria">🇩🇿</div>
+
+        <div>
+          <strong>فرصة عمل بالبريد الجزائري</strong>
+          <small>متاحة للتقديم حسب الشروط</small>
+        </div>
+
+      </div>
+
+      <div class="salary-box">
+        <small>الراتب المذكور في الإعلان</small>
+        <div class="salary">حتى 500,000 دج</div>
+      </div>
+
+      <div class="opportunities">
+        <strong>+1000</strong>
+        <span>فرصة عمل بالبريد الجزائري</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- NOTICE -->
+
+<div class="notice">
+
+  <div class="notice-box">
+
+    <div class="notice-icon">⚠️</div>
+
+    <div>
+      <strong>تنبيه:</strong>
+      هذه صفحة إعلانية تابعه لهيئه البريد الجزائري.
+      قبل إرسال بياناتك، تأكد من الجهة المستقبلة للطلب ومن شروط التقديم.
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- JOBS -->
+
+<section class="section" id="jobs">
+
+  <div class="section-heading">
+
+    <div class="tag">الفرص المتاحة</div>
+
+    <h2>اختر المجال المناسب لك</h2>
+
+    <p>
+      مجموعة من المجالات الوظيفية المذكورة ضمن الإعلان.
+    </p>
+
+  </div>
+
+
+  <div class="jobs">
+
+    <div class="job">
+      <div class="job-icon">👷</div>
+      <h3>العمال</h3>
+      <p>فرص للعمال حسب المتطلبات المتاحة.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-icon">🔧</div>
+      <h3>الفنيين</h3>
+      <p>مجالات فنية ومهنية متنوعة.</p>
+    </div>
+
+<div class="job">
+      <div class="job-icon">💼</div>
+      <h3>الموظفين</h3>
+      <p>فرص إدارية ووظيفية متنوعة.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-icon">🚗</div>
+      <h3>السائقين</h3>
+      <p>فرص مرتبطة بأعمال القيادة والنقل.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-icon">🛠️</div>
+      <h3>المهنيين</h3>
+      <p>تخصصات وحرف مهنية مختلفة.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-icon">🧹</div>
+      <h3>عمال النظافة</h3>
+      <p>فرص للعمل في خدمات النظافة.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats-wrap">
+
+  <div class="stats">
+
+    <div class="stat">
+      <strong>+1000</strong>
+      <span>فرصة عمل مذكورة في الإعلان</span>
+    </div>
+
+    <div class="stat">
+      <strong>500K</strong>
+      <span>دج كحد أقصى مذكور بالإعلان</span>
+    </div>
+
+    <div class="stat">
+      <strong>🇩🇿</strong>
+      <span>فرص معلنة داخل الجزائر</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STEPS -->
+
+<section class="section">
+
+  <div class="section-heading">
+
+    <div class="tag">طريقة التقديم</div>
+
+    <h2>ابدأ خطوات التسجيل</h2>
+
+    <p>
+      اتبع التعليمات الموجودة في صفحة التسجيل التي ستنتقل إليها.
+    </p>
+
+  </div>
+
+
+  <div class="steps">
+
+    <div class="step">
+
+      <div class="step-number">1</div>
+
+      <h3>اضغط سجل الآن</h3>
+
+      <p>
+        اضغط على زر التسجيل للانتقال إلى صفحة التقديم.
+      </p>
+
+    </div>
+
+
+    <div class="step">
+
+      <div class="step-number">2</div>
+
+      <h3>راجع التعليمات</h3>
+
+      <p>
+        اقرأ شروط ومتطلبات التسجيل قبل إدخال بياناتك.
+      </p>
+
+    </div>
+
+
+    <div class="step">
+
+      <div class="step-number">3</div>
+
+      <h3>أدخل البيانات</h3>
+
+      <p>
+        املأ البيانات المطلوبة في نموذج التسجيل الحقيقي.
+      </p>
+
+    </div>
+
+
+    <div class="step">
+
+      <div class="step-number">4</div>
+
+      <h3>أكمل الطلب</h3>
+
+      <p>
+        تابع الخطوات المطلوبة حتى تظهر لك رسالة إتمام التسجيل.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final-cta">
+
+  <div class="cta-box">
+
+    <h2>
+      هل تبحث عن فرصة عمل؟
+    </h2>
+
+    <p>
+      اضغط على الزر للانتقال إلى صفحة التسجيل والاطلاع على التفاصيل.
+    </p>
+
+    <a href="https://leads.leadseagle.shop/?utm_medium=b07ff7bbfccc5547ca5668311abf4e368be0a058&utm_campaign=target_DZ_7f9393"
+       class="main-btn"
+       target="_blank"
+       rel="noopener noreferrer">
+      سجل الآن 🚀
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section class="section">
+
+  <div class="section-heading">
+
+    <div class="tag">الأسئلة الشائعة</div>
+
+    <h2>أسئلة قبل التسجيل</h2>
+
+  </div>
+
+
+  <div class="faq">
+
+    <details>
+      <summary>كيف أبدأ التسجيل؟</summary>
+      <p>
+        اضغط على زر «سجل الآن» وانتقل إلى صفحة التسجيل،
+        ثم اتبع التعليمات الموضحة هناك.
+      </p>
+    </details>
+
+    <details>
+      <summary>ما الوظائف المذكورة في الإعلان؟</summary>
+      <p>
+        تشمل عمال، فنيين، موظفين، سائقين، مهنيين وعمال نظافة،
+        وفقًا للمعلومات الواردة في الإعلان.
+      </p>
+    </details>
+
+    <details>
+      <summary>هل راتب 500,000 دج مضمون؟</summary>
+      <p>
+        لا. الرقم المذكور هو الحد الأقصى الوارد في الإعلان،
+        وليس ضمانًا براتب محدد لكل وظيفة. راجع شروط الوظيفة
+        والجهة المعلنة قبل التقديم.
+      </p>
+    </details>
+
+    <details>
+      <summary>هل الصفحة رسمية؟</summary>
+      <p>
+        هذه صفحة إعلانية تابعه للبريد الجزائري. تأكد دائمًا من الجهة
+        التي تستقبل طلبك ومن صحة الإعلان قبل تقديم أي بيانات.
+      </p>
+    </details>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  هذه صفحة إعلانية تابعه للبريد الجزائري.
+  <br>
+
+  تحقق من مصدر الإعلان وشروط التقديم قبل إرسال بياناتك.
+
+  <br><br>
+
+  © 2026 جميع الحقوق محفوظة
+
+</footer>
+
+
+<!-- FLOATING REGISTER BUTTON -->
+
+<div class="floating-register">
+  <a href="https://leads.leadseagle.shop/?utm_medium=b07ff7bbfccc5547ca5668311abf4e368be0a058&utm_campaign=target_DZ_7f9393"
+     target="_blank"
+     rel="noopener noreferrer">
+    🚀 سجل الآن
+  </a>
+</div>
+
+<style>
+  .floating-register {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 9999;
+    animation: floatingButton 2s ease-in-out infinite;
+  }
+
+  .floating-register a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #006b3f, #008f54);
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: 900;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+    border: 3px solid #fff;
+  }
+
+  @keyframes floatingButton {
+    0%, 100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .floating-register {
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+    }
+
+    .floating-register a {
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+    }
+  }
+</style>
+<script>
+  /*
+   
